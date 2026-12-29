@@ -9,7 +9,13 @@ public class ClienteService {
         ArrayList<Cliente> listaDeClientes = new ArrayList<>();
 
         public void adicionarCliente(Cliente cliente) {
+            cliente.setId(proximoId);
             listaDeClientes.add(cliente);
+            proximoId++;
+        }
+
+        private int proximoId = 1; {
+
         }
 
         public int quantidadeClientes(){
@@ -23,7 +29,7 @@ public class ClienteService {
                 System.out.println("Email: " + clienteAtual.getEmail());
                 System.out.println("Nome: " + clienteAtual.getNome());
                 System.out.println("Telefone: " + clienteAtual.getTelefone());
-
+                System.out.println("===========================");
 
             }
         }

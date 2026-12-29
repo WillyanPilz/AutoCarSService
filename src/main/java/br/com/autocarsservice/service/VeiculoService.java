@@ -23,6 +23,7 @@ public class VeiculoService {
                 System.out.println("Marca: " + veiculoAtual.getMarca());
                 System.out.println("Modelo: " + veiculoAtual.getModelo());
                 System.out.println("Cliente: " + veiculoAtual.getCliente().getNome());
+                System.out.println("===========================");
             }
         }
 }
