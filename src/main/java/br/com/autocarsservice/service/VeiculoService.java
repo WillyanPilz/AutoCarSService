@@ -1,5 +1,6 @@
 package br.com.autocarsservice.service;
 
+import br.com.autocarsservice.model.Cliente;
 import br.com.autocarsservice.model.Veiculo;
 
 import java.util.ArrayList;
@@ -26,4 +27,14 @@ public class VeiculoService {
                 System.out.println("===========================");
             }
         }
+
+    public Veiculo buscarVeiculoPorPlaca(String placa){
+        for (Veiculo veiculoAtual : listaDeVeiculos) {
+            if (veiculoAtual.getPlaca().equalsIgnoreCase(placa)){
+                return veiculoAtual;
+            }
+        }
+        return null;
+    }
+
 }

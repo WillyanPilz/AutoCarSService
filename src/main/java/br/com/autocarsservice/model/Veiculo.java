@@ -36,8 +36,12 @@ public class Veiculo {
         this.ano = ano;
     }
 
-    public Cliente getCliente(){return cliente;}
-    public void setCliente (Cliente cliente){ this.cliente = cliente; }
+    public Cliente getCliente(){
+        return cliente;
+    }
+    public void setCliente (Cliente cliente){
+        this.cliente = cliente;
+    }
 
 }
 

@@ -1,9 +1,12 @@
 package br.com.autocarsservice;
 import br.com.autocarsservice.model.Cliente;
+import br.com.autocarsservice.model.OrdemServico;
 import br.com.autocarsservice.model.Veiculo;
 import br.com.autocarsservice.service.ClienteService;
+import br.com.autocarsservice.service.OrdemServicoService;
 import br.com.autocarsservice.service.VeiculoService;
 import java.util.Scanner;
+import br.com.autocarsservice.model.OrdemServico;
 
 import java.io.PrintStream;
 
@@ -14,6 +17,7 @@ public class Main {
 
         ClienteService clienteService = new ClienteService();
         VeiculoService veiculoService = new VeiculoService();
+        OrdemServicoService ordemServicoService = new OrdemServicoService();
 
         String opcao = "";
 
@@ -23,6 +27,8 @@ public class Main {
             System.out.println("1 - Cadastrar cliente e veículo");
             System.out.println("2 - Listar clientes");
             System.out.println("3 - Listar veículos");
+            System.out.println("4 - Adicionar veículo à fila de espera");
+            System.out.println("5 - Listar fila de espera");
             System.out.println("0 - Sair");
             System.out.println("Escolha uma opção:");
 
@@ -59,11 +65,13 @@ public class Main {
                         clienteService.adicionarCliente(cliente);
                         veiculoService.adicionarVeiculo(veiculo);
 
+
                         break;
 
 
                     case "2":
                         System.out.println("Numero de Clientes: " + clienteService.quantidadeClientes());
+                        System.out.println("===========================");
                         clienteService.listarClientes();
 
                         break;
@@ -71,7 +79,41 @@ public class Main {
 
                     case "3":
                         System.out.println("Numero de Clientes: " + clienteService.quantidadeClientes());
+                        System.out.println("===========================");
                         veiculoService.listarVeiculos();
+
+                        break;
+
+                    case "4": {
+                        System.out.println("Adicionar veículo à fila de espera");
+
+                        System.out.println("Digite o ID do cliente:");
+                        int id = scanner.nextInt();
+                        scanner.nextLine();
+
+                        System.out.println("Digite a placa do veículo:");
+                        String placa = scanner.nextLine();
+
+                        Cliente clienteEscolhido = clienteService.buscarClientePorId(id);
+                        Veiculo veiculoEscolhido = veiculoService.buscarVeiculoPorPlaca(placa);
+
+                        if (clienteEscolhido != null && veiculoEscolhido != null) {
+                            System.out.println("Qual o motivo da entrada? ");
+                            String motivoEntrada = scanner.nextLine();
+                            OrdemServico ordem = new OrdemServico(clienteEscolhido, veiculoEscolhido, motivoEntrada);
+                            ordemServicoService.adicionarOrdem(ordem);
+
+                        } else {
+                            System.out.println("Cliente ou veiculo não encontrados");
+                        }
+
+                        break;
+                    }
+
+
+
+                    case "5":
+                        ordemServicoService.listarOrdens();
 
                         break;
 

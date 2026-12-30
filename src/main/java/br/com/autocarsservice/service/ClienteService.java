@@ -14,8 +14,15 @@ public class ClienteService {
             proximoId++;
         }
 
-        private int proximoId = 1; {
+        private int proximoId = 1;
 
+        public Cliente buscarClientePorId(int id){
+            for (Cliente clienteAtual : listaDeClientes) {
+                if (clienteAtual.getId() == id){
+                    return clienteAtual;
+                }
+            }
+            return null;
         }
 
         public int quantidadeClientes(){
